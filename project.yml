@@ -1,0 +1,24 @@
+
+name: SH4D0W-iOS
+
+options:
+  bundleIdPrefix: com.shadow
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  SH4D0W-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shadow.ios
+        PRODUCT_NAME: SH4D0W
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SH4D0W
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
