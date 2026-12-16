@@ -31,23 +31,23 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Empaquetar aplicación
+      - name: Crear IPA sin firmar
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/output"
-          cd build/Build/Products/Release-iphoneos
-
-          APP_PATH=$(find . -maxdepth 1 -name "*.app" -print -quit)
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -print -quit)
 
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: No se encontró ninguna aplicación .app"
-            ls -la
+            echo "ERROR: No se encontró SH4D0W.app"
             exit 1
           fi
 
-          zip -r "$GITHUB_WORKSPACE/output/SH4D0W-iOS-unsigned.zip" "$APP_PATH"
+          mkdir -p output/Payload
+          cp -R "$APP_PATH" output/Payload/SH4D0W.app
 
-      - name: Guardar compilación
+          cd output
+          zip -r SH4D0W.ipa Payload
+
+      - name: Guardar IPA
         uses: actions/upload-artifact@v4
         with:
-          name: SH4D0W-iOS
-          path: output/SH4D0W-iOS-unsigned.zip
+          name: SH4D0W-IPA
+          path: output/SH4D0W.ipa
