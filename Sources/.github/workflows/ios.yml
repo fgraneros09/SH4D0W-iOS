@@ -1,0 +1,43 @@
+
+name: SH4D0W iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar proyecto Xcode
+        run: xcodegen generate
+
+      - name: Compilar SH4D0W iOS
+        run: |
+          xcodebuild \
+            -project SH4D0W-iOS.xcodeproj \
+            -scheme SH4D0W-iOS \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empaquetar aplicación
+        run: |
+          mkdir -p output
+          cd build/Build/Products/Release-iphoneos
+          zip -r "$GITHUB_WORKSPACE/output/SH4D0W-iOS-unsigned.zip" SH4D0W-iOS.app
+
+      - name: Guardar compilación
+        uses: actions/upload-artifact@v4
+        with:
+          name: SH4D0W-iOS
+          path: output/SH4D0W-iOS-unsigned.zip
