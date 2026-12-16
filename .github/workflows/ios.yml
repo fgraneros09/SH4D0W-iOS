@@ -33,9 +33,18 @@ jobs:
 
       - name: Empaquetar aplicación
         run: |
-          mkdir -p output
+          mkdir -p "$GITHUB_WORKSPACE/output"
           cd build/Build/Products/Release-iphoneos
-          zip -r "$GITHUB_WORKSPACE/output/SH4D0W-iOS-unsigned.zip" SH4D0W-iOS.app
+
+          APP_PATH=$(find . -maxdepth 1 -name "*.app" -print -quit)
+
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: No se encontró ninguna aplicación .app"
+            ls -la
+            exit 1
+          fi
+
+          zip -r "$GITHUB_WORKSPACE/output/SH4D0W-iOS-unsigned.zip" "$APP_PATH"
 
       - name: Guardar compilación
         uses: actions/upload-artifact@v4
